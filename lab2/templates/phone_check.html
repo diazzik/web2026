@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Проверка номера телефона{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Проверка номера телефона</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                Введите номер телефона
+            </div>
+            <div class="card-body">
+                <form method="POST" action="/phone-check/">
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">Номер телефона</label>
+                        <input type="text" class="form-control {% if error %}is-invalid{% endif %}" id="phone" name="phone" value="{{ phone_number }}">
+                        {% if error %}
+                            <div class="invalid-feedback">
+                                {{ error }}
+                            </div>
+                        {% endif %}
+                        <div class="form-text">
+                            Допустимые форматы:<br>
+                            +7 (123) 456-75-90<br>
+                            8(000)1112233<br>
+                            111.111.11.11
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Проверить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        {% if result %}
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    Результат проверки
+                </div>
+                <div class="card-body">
+                    <p class="card-text">
+                        <strong>Номер принят!</strong><br>
+                        Отформатированный номер: {{ result }}
+                    </p>
+                </div>
+            </div>
+        {% elif error %}
+            <div class="card">
+                <div class="card-header bg-danger text-white">
+                    Ошибка валидации
+                </div>
+                <div class="card-body">
+                    <p class="card-text">{{ error }}</p>
+                </div>
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                Введите номер телефона для проверки.
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

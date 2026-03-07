@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Cookie{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Cookie браузера</h1>
+
+<div class="card">
+    <div class="card-header">
+        Все cookie
+    </div>
+    <div class="card-body">
+        {% if cookies %}
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Имя</th>
+                        <th>Значение</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for key, value in cookies.items() %}
+                    <tr>
+                        <td>{{ key }}</td>
+                        <td>{{ value }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="text-muted">Cookie отсутствуют.</p>
+        {% endif %}
+        
+        <div class="alert alert-info mt-3">
+            <strong>Примечание:</strong> Для демонстрации была установлена тестовая cookie "test_cookie".
+        </div>
+    </div>
+</div>
+{% endblock %}
