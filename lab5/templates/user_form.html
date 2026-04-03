@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% from "macros/form_macros.html" import render_field, render_select %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3>{{ title }}</h3>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {{ form.hidden_tag() }}
+                    
+                    <!-- Для создания пользователя показываем логин и пароль -->
+                    {% if title == 'Создание пользователя' %}
+                        {{ render_field(form.login) }}
+                        {{ render_field(form.password) }}
+                    {% endif %}
+                    
+                    <!-- Всегда показываем поля ФИО -->
+                    {{ render_field(form.last_name) }}
+                    {{ render_field(form.first_name) }}
+                    {{ render_field(form.middle_name) }}
+                    
+                    <!-- Поле роль показываем только администратору -->
+                    {% if current_user.role and current_user.role.name == 'Администратор' and form.role_id %}
+                        {{ render_select(form.role_id, 'Роль') }}
+                    {% elif user and user.id == current_user.id and form.role_id %}
+                        <!-- Показываем роль только для чтения при редактировании -->
+                        <div class="mb-3">
+                            <label class="form-label">Роль</label>
+                            <input type="text" class="form-control" value="{{ user.role.name if user.role else 'Не назначена' }}" disabled>
+                        </div>
+                    {% endif %}
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('index') }}" class="btn btn-secondary">Отмена</a>
+                        {{ form.submit(class="btn btn-primary") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
